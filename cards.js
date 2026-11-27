@@ -62,20 +62,20 @@ const BINDER_DATA = (() => {
       altNames:["Holo Exchange","Route 25 Cards","Gold Leaf","Shiny Shelf","Indigo Trades","Card Atlas","Toploader Shop"],
       colors:["#586fb7","#c96a6e","#508c9b","#9674b5","#bd9161","#5f9a7b","#905a91"],
       challenges:[
-        {id:"pikachu-hunt",name:"Pikachu Hunt",brief:"Find 4 different Pikachu cards",kind:"name",target:"Pikachu",slots:4,stock:10,icon:"ϟ",color:"#ffdc59"},
-        {id:"eevee-hunt",name:"Eevee Hunt",brief:"Find 4 different Eevee cards",kind:"name",target:"Eevee",slots:4,stock:10,icon:"✧",color:"#f5c490"},
-        {id:"magikarp-hunt",name:"Magikarp Hunt",brief:"Find 4 different Magikarp cards",kind:"name",target:"Magikarp",slots:4,stock:10,icon:"≋",color:"#9bdedc"}
+        {id:"pikachu-hunt",name:"Pikachu Hunt",brief:"Find 4 different Pikachu cards",kind:"name",target:"Pikachu",slots:4,stock:14,icon:"ϟ",color:"#ffdc59"},
+        {id:"eevee-hunt",name:"Eevee Hunt",brief:"Find 4 different Eevee cards",kind:"name",target:"Eevee",slots:4,stock:14,icon:"✧",color:"#f5c490"},
+        {id:"magikarp-hunt",name:"Magikarp Hunt",brief:"Find 4 different Magikarp cards",kind:"name",target:"Magikarp",slots:4,stock:14,icon:"≋",color:"#9bdedc"}
       ]},
     {name:"Grand Card Convention",difficulty:"Hard",focus:"Collect 6 cards for a themed binder",count:100,vendors:8,seconds:8.5,shoppers:22,slowCharges:1,
       names:["Main Stage","Silver Cases","Arcade Cards","The Holo Room","Card Society","Late Trade","Private Stock","The Vault"],
       altNames:["Crown Collectibles","Collectors Row","Full Art House","Prize Corner","Evolution Exchange","Crystal Cards","Archive Singles","Master Trade"],
       colors:["#cf6b57","#658ca9","#9663a0","#508f8a","#b98956","#697dbe","#b6586a","#897150"],
       challenges:[
-        {id:"mewtwo-hunt",name:"Mewtwo Hunt",brief:"Find 6 different Mewtwo cards",kind:"name",target:"Mewtwo",slots:6,stock:12,icon:"✦",color:"#c2a5fa"},
-        {id:"charizard-hunt",name:"Charizard Hunt",brief:"Find 6 different Charizard cards",kind:"name",target:"Charizard",slots:6,stock:12,icon:"✹",color:"#ff9b7a"},
-        {id:"legendary-theme",name:"Legendary Binder",brief:"Collect 6 different Legendary Pokémon cards",kind:"theme",targets:legendaryPokemon,slots:6,stock:12,icon:"★",color:"#ffdc76"},
-        {id:"mew-pair-theme",name:"Mew & Mewtwo Binder",brief:"Collect 6 different cards featuring Mew or Mewtwo",kind:"theme",targets:["Mew","Mewtwo"],slots:6,stock:12,icon:"✦",color:"#e0b6f3"},
-        {id:"kanto-theme",name:"Kanto Starters Binder",brief:"Collect 6 different cards featuring Bulbasaur, Charmander, or Squirtle",kind:"theme",targets:["Bulbasaur","Charmander","Squirtle"],slots:6,stock:12,icon:"✿",color:"#a2e4ad"}
+        {id:"mewtwo-hunt",name:"Mewtwo Hunt",brief:"Find 6 different Mewtwo cards",kind:"name",target:"Mewtwo",slots:6,stock:16,icon:"✦",color:"#c2a5fa"},
+        {id:"charizard-hunt",name:"Charizard Hunt",brief:"Find 6 different Charizard cards",kind:"name",target:"Charizard",slots:6,stock:16,icon:"✹",color:"#ff9b7a"},
+        {id:"legendary-theme",name:"Legendary Binder",brief:"Collect 6 different Legendary Pokémon cards",kind:"theme",targets:legendaryPokemon,slots:6,stock:16,icon:"★",color:"#ffdc76"},
+        {id:"mew-pair-theme",name:"Mew & Mewtwo Binder",brief:"Collect 6 different cards featuring Mew or Mewtwo",kind:"theme",targets:["Mew","Mewtwo"],slots:6,stock:16,icon:"✦",color:"#e0b6f3"},
+        {id:"kanto-theme",name:"Kanto Starters Binder",brief:"Collect 6 different cards featuring Bulbasaur, Charmander, or Squirtle",kind:"theme",targets:["Bulbasaur","Charmander","Squirtle"],slots:6,stock:16,icon:"✿",color:"#a2e4ad"}
       ]}
   ];
   const modernIllustrations="Modern IR & SIR";
@@ -183,7 +183,7 @@ const BINDER_DATA = (() => {
       .filter(card=>card && card.rarity===3 && fits(challenge,card));
   }
 
-  function selectTargets(pool,challenge,favorites) {
+  function selectTargets(pool,challenge,favorites,limit=challenge.stock) {
     const matches=pool.filter(card=>fits(challenge,card));
     if(!matches.length) return [];
     const ranked=[...matches].sort((a,b)=>cardPoints(b)-cardPoints(a));
@@ -195,10 +195,10 @@ const BINDER_DATA = (() => {
     for(const card of options) {
       if(!ids.has(card.id)||planned.has(card.id)) continue;
       const isSir=Boolean(sirBonus(card));
-      if(isSir&&reserveNonSirs&&sirCount>=challenge.stock-challenge.slots) continue;
+      if(isSir&&reserveNonSirs&&sirCount>=limit-challenge.slots) continue;
       planned.set(card.id,card);
       if(isSir) sirCount++;
-      if(planned.size===challenge.stock) break;
+      if(planned.size===limit) break;
     }
     return [...planned.values()];
   }
@@ -210,16 +210,20 @@ const BINDER_DATA = (() => {
     const targets=selectTargets(shuffle(pool,random),challenge,favorites);
     const otherCards=pool.filter(card=>!fits(challenge,card));
     const allBooths=Array.from({length:vendors*2},(_,i)=>i);
-    const sideOrder=shuffle(Array.from({length:vendors},(_,i)=>i%2),random);
-    const firstPass=sideOrder.map((side,i)=>i*2+side);
-    const secondPass=sideOrder.map((side,i)=>i*2+1-side);
-    const targetBooths=challenge.kind==="type"?allBooths:[...shuffle(firstPass,random),...shuffle(secondPass,random)];
+    // The scene places the camera-facing booth first at each stop.
+    const primaryBooths=allBooths.filter(index=>index%2===0);
+    const typeChallenge=challenge.kind==="type";
+    const targetBooths=typeChallenge?allBooths:[
+      ...shuffle(primaryBooths,random),
+      ...shuffle(primaryBooths.map(index=>index+1),random)
+    ];
     targets.forEach((card,i)=>{
       const booth=booths[targetBooths[i%booths.length]];
-      const slots=booth.slice(0,24).flatMap((value,index)=>value===null?[index]:[]);
+      const displaySlots=!typeChallenge&&i<vendors?12:24;
+      const slots=booth.slice(0,displaySlots).flatMap((value,index)=>value===null?[index]:[]);
       booth[slots[Math.floor(random()*slots.length)]]=card;
     });
-    const filler=shuffle(challenge.kind==="type"?[...otherCards,...targets]:otherCards,random);
+    const filler=shuffle(typeChallenge?[...otherCards,...targets]:otherCards,random);
     const visits=new Map(targets.map(card=>[card.id,1]));
     const boothIds=booths.map(booth=>new Set(booth.filter(Boolean).map(card=>card.id)));
     function compareFor(i) {

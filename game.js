@@ -944,7 +944,8 @@ function sampledPool(cards,index,challenge,favorites,limit,random) {
   const shuffled=data.shuffle(cards,random);
   const included=new Map();
   function add(card) { if(card&&included.size<limit&&!included.has(card.id)) included.set(card.id,card); }
-  for(const card of data.selectTargets(shuffled,challenge,favorites)) add(card);
+  const targetLimit=challenge.kind==="type"?challenge.stock:challenge.stock+4;
+  for(const card of data.selectTargets(shuffled,challenge,favorites,targetLimit)) add(card);
   const reserve=data.shows[index].challenges.filter(item=>item!==challenge);
   for(const target of reserve) {
     const matches=shuffled.filter(card=>!data.fits(challenge,card)&&data.fits(target,card));
@@ -1005,21 +1006,26 @@ async function prepareRun(index,challenge,signal) {
       }
       await Promise.all(Array.from({length:Math.min(18,batch.length)},worker));
     }
-    function enough() {
+    function enough(minimumMatches) {
       const available=[...entries.values()].map(entry=>entry.card);
-      const minimumMatches=cachedOnly?challenge.slots+1:challenge.stock;
-      const minScans=cachedOnly?48:data.shows[index].count+(challenge.kind==="type"?0:challenge.stock);
-      return available.length>=minScans&&available.filter(card=>data.fits(challenge,card)).length>=minimumMatches;
+      const matches=available.filter(card=>data.fits(challenge,card)).length;
+      const tableCards=cachedOnly||challenge.kind==="type"?available.length:available.length-matches;
+      const minimumTableCards=cachedOnly?48:data.shows[index].count;
+      return matches>=minimumMatches&&tableCards>=minimumTableCards;
     }
     const planned=sampledPool(candidates,index,challenge,favorites,total,random);
+    const desiredMatches=Math.min(challenge.stock,planned.filter(card=>data.fits(challenge,card)).length);
     await load(planned);
-    if(!signal.aborted&&!enough()&&!cachedOnly) {
+    if(!signal.aborted&&!cachedOnly&&!enough(desiredMatches)) {
       const backup=data.cards.filter(card=>!attempted.has(card.id));
       const room=Math.min(total-entries.size,56);
       await load(sampledPool(backup,index,challenge,favorites,room,random));
     }
     if(signal.aborted) return;
-    if(!enough()) {
+    // Keep a show playable when only the bundled or cached scans are available.
+    let minimumMatches=challenge.kind==="type"?challenge.stock:challenge.slots+6;
+    if(cachedOnly) minimumMatches=challenge.slots+1;
+    if(!enough(minimumMatches)) {
       $("briefProgress").value=0;
       $("briefStatus").textContent="There aren’t enough card scans to fill this show. Connect to the internet, then try again.";
       return;
