@@ -42,7 +42,13 @@ h2{font-size:1.55rem;line-height:1.15;letter-spacing:-.025em}
 .show-nav button:disabled{color:#bdc4d1;background:#172238}
 .show-nav strong,.show-nav small{display:block}
 .show-nav small{color:#bac8e3;margin-top:3px;font-size:.75rem}
-.show-nav .show-lock{color:#bbc6da;font-size:.71rem;flex-shrink:0}
+.show-meta{display:grid;justify-items:end;gap:3px;flex:none}
+.show-nav .show-lock{color:#bbc6da;font-size:.71rem}
+.show-difficulty{min-width:59px;padding:3px 7px;border-radius:999px;color:#181e27;text-align:center;
+  font-size:.66rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.show-difficulty[data-difficulty="easy"]{background:#a2e4ad}
+.show-difficulty[data-difficulty="normal"]{background:#ffdc76}
+.show-difficulty[data-difficulty="hard"]{background:#ff9b8e}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:3}
 .hud-top,.hud-bottom{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:start;gap:10px;padding:clamp(9px,2vw,26px)}
 .hud-top{top:0;background:linear-gradient(#0b1022be,transparent)}

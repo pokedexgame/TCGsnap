@@ -564,7 +564,20 @@ const BINDER_CARD_CATALOG = [
   ["base2-60","Pikachu","Lightning","Jungle","60","Common",1,"Pikachu","https://assets.tcgdex.net/en/base/base2/60","https://images.pokemontcg.io/base2/60.png"],
   ["sv03.5-173","Pikachu","Lightning","151","173","Illustration Rare",3,"Pikachu","https://assets.tcgdex.net/en/sv/sv03.5/173","https://images.pokemontcg.io/sv3pt5/173.png"],
   ["base5-21","Dark Charizard","Fire","Team Rocket","21","Rare",2,"Dark Charizard","https://assets.tcgdex.net/en/base/base5/21","https://images.pokemontcg.io/base5/21.png"],
-  ["swsh10.5-010","Charizard","Fire","Pokémon GO","10","Rare Holo",2,"Charizard","https://assets.tcgdex.net/en/swsh/swsh10.5/010","https://images.pokemontcg.io/pgo/10.png"]
+  ["swsh10.5-010","Charizard","Fire","Pokémon GO","10","Rare Holo",2,"Charizard","https://assets.tcgdex.net/en/swsh/swsh10.5/010","https://images.pokemontcg.io/pgo/10.png"],
+  ["basep-25","Flying Pikachu","Lightning","Wizards Black Star Promos","25","Promo",2,"Pikachu","https://assets.tcgdex.net/en/base/basep/25","https://images.pokemontcg.io/basep/25.png"],
+  ["neo1-70","Pikachu","Lightning","Neo Genesis","70","Common",1,"Pikachu","https://assets.tcgdex.net/en/neo/neo1/70","https://images.pokemontcg.io/neo1/70.png"],
+  ["sm3-20","Charizard-GX","Fire","Burning Shadows","20","Rare Holo GX",2,"Charizard","https://assets.tcgdex.net/en/sm/sm3/20","https://images.pokemontcg.io/sm3/20.png"],
+  ["sm3-32","Magikarp","Water","Burning Shadows","32","Common",1,"Magikarp","https://assets.tcgdex.net/en/sm/sm3/32","https://images.pokemontcg.io/sm3/32.png"],
+  ["sv01-044","Magikarp","Water","Scarlet & Violet","44","Common",1,"Magikarp","https://assets.tcgdex.net/en/sv/sv01/044","https://images.pokemontcg.io/sv1/44.png"],
+  ["xy12-11","Charizard","Fire","Evolutions","11","Rare Holo",2,"Charizard","https://assets.tcgdex.net/en/xy/xy12/11","https://images.pokemontcg.io/xy12/11.png"],
+  ["xy12-33","Magikarp","Water","Evolutions","33","Common",1,"Magikarp","https://assets.tcgdex.net/en/xy/xy12/33","https://images.pokemontcg.io/xy12/33.png"],
+  ["xy12-51","Mewtwo","Psychic","Evolutions","51","Rare",2,"Mewtwo","https://assets.tcgdex.net/en/xy/xy12/51","https://images.pokemontcg.io/xy12/51.png"],
+  ["xy12-103","Mewtwo-EX","Psychic","Evolutions","103","Rare Ultra",3,"Mewtwo","https://assets.tcgdex.net/en/xy/xy12/103","https://images.pokemontcg.io/xy12/103.png"],
+  ["swsh10.5-011","Radiant Charizard","Fire","Pokémon GO","11","Radiant Rare",3,"Charizard","https://assets.tcgdex.net/en/swsh/swsh10.5/011","https://images.pokemontcg.io/pgo/11.png"],
+  ["swsh10.5-030","Mewtwo V","Psychic","Pokémon GO","30","Rare Holo V",2,"Mewtwo","https://assets.tcgdex.net/en/swsh/swsh10.5/030","https://images.pokemontcg.io/pgo/30.png"],
+  ["swsh10.5-079","Mewtwo VSTAR","Psychic","Pokémon GO","79","Rare Rainbow",3,"Mewtwo","https://assets.tcgdex.net/en/swsh/swsh10.5/079","https://images.pokemontcg.io/pgo/79.png"],
+  ["swsh3-20","Charizard VMAX","Fire","Darkness Ablaze","20","Rare Holo VMAX",3,"Charizard","https://assets.tcgdex.net/en/swsh/swsh3/20","https://images.pokemontcg.io/swsh3/20.png"]
 ];
 
 // English set release years from the TCGdex sets index.

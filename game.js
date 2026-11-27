@@ -133,8 +133,12 @@ function renderMenu() {
     if(index===showIndex) button.setAttribute("aria-current","true");
     const label=el("span");
     label.append(el("strong",entry.name),el("small",entry.focus));
-    button.append(label);
-    if(index>save.unlocked) button.append(el("span","Locked","show-lock"));
+    const meta=el("span",undefined,"show-meta");
+    const badge=el("span",entry.difficulty,"show-difficulty");
+    badge.dataset.difficulty=entry.difficulty.toLowerCase();
+    meta.append(badge);
+    if(index>save.unlocked) meta.append(el("span","Locked","show-lock"));
+    button.append(label,meta);
     button.addEventListener("click",() => openMenu(index));
     return button;
   }));
@@ -766,21 +770,14 @@ function renderBriefTips(cards) {
     return tile;
   }));
 }
-function describeGoal(challenge,copies) {
+function describeGoal(challenge) {
   const goal=`${challenge.brief}.`;
-  if(challenge.kind!=="name") return goal;
-  const versions=" Look for different sets or card numbers.";
-  const stock=copies===undefined?"":` There are ${copies} to choose from.`;
-  return goal+versions+stock;
+  return challenge.kind==="name"?goal+" Look for different sets or card numbers.":goal;
 }
 function successfulBrief(plan) {
   $("briefStart").disabled=false;
   $("briefProgress").value=1;
   $("briefStatus").textContent=plan.message;
-  if(plan.challenge.kind==="name") {
-    const copies=plan.stock.flat().filter(card=>data.fits(plan.challenge,card)).length;
-    $("briefGoal").textContent=describeGoal(plan.challenge,copies);
-  }
   $("briefGrade").textContent=`For an A, fill every sleeve with a matching card and score ${fmt.format(plan.gradeTarget)} points.`;
   $("briefGrade").hidden=false;
   const chase=plan.chase;

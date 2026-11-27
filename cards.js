@@ -35,7 +35,7 @@ const BINDER_DATA = (() => {
   }
 
   const shows = [
-    {name:"Local Trade Night",place:"The community hall",focus:"Collect 6 cards of one type",count:54,vendors:6,seconds:10,shoppers:8,slowCharges:2,
+    {name:"Local Trade Night",difficulty:"Easy",place:"The community hall",focus:"Collect 6 cards of one type",count:54,vendors:6,seconds:10,shoppers:8,slowCharges:2,
       goal:"Complete your binder challenge to unlock Regional Expo.",
       names:["First Pull","Sleeve Shop","Kanto Corner","Trade Table","Binder Club","Last Call"],
       altNames:["Pocket Pulls","Foil House","Card Cabin","Rare & Ready","The Trainer Table","Print Club"],
@@ -46,24 +46,24 @@ const BINDER_DATA = (() => {
         {id:"fire",name:"Fire Type Binder",brief:"Collect 6 different Fire-type cards",kind:"type",target:"Fire",slots:6,stock:24,icon:"✹",color:"#ff9b7a"},
         {id:"psychic",name:"Psychic Type Binder",brief:"Collect 6 different Psychic-type cards",kind:"type",target:"Psychic",slots:6,stock:24,icon:"✦",color:"#c2a5fa"}
       ]},
-    {name:"Regional Expo",place:"The exhibition hall",focus:"Find 4 versions of one Pokémon",count:72,vendors:7,seconds:9,shoppers:14,slowCharges:1,
+    {name:"Regional Expo",difficulty:"Normal",place:"The exhibition hall",focus:"Find 4 versions of one Pokémon",count:72,vendors:7,seconds:9,shoppers:14,slowCharges:1,
       goal:"Complete your binder challenge to unlock the Grand Card Convention.",
       names:["Expo Singles","Night Market","Wave Traders","The Card Bar","Rare Supply","Prism Cards","Lobby Trades"],
       altNames:["Holo Exchange","Route 25 Cards","Gold Leaf","Shiny Shelf","Indigo Trades","Card Atlas","Toploader Shop"],
       colors:["#586fb7","#c96a6e","#508c9b","#9674b5","#bd9161","#5f9a7b","#905a91"],
       challenges:[
-        {id:"pikachu-hunt",name:"Pikachu Hunt",brief:"Find 4 different Pikachu cards",kind:"name",target:"Pikachu",slots:4,stock:8,icon:"ϟ",color:"#ffdc59"},
-        {id:"eevee-hunt",name:"Eevee Hunt",brief:"Find 4 different Eevee cards",kind:"name",target:"Eevee",slots:4,stock:8,icon:"✧",color:"#f5c490"},
-        {id:"magikarp-hunt",name:"Magikarp Hunt",brief:"Find 4 different Magikarp cards",kind:"name",target:"Magikarp",slots:4,stock:8,icon:"≋",color:"#9bdedc"}
+        {id:"pikachu-hunt",name:"Pikachu Hunt",brief:"Find 4 different Pikachu cards",kind:"name",target:"Pikachu",slots:4,stock:10,icon:"ϟ",color:"#ffdc59"},
+        {id:"eevee-hunt",name:"Eevee Hunt",brief:"Find 4 different Eevee cards",kind:"name",target:"Eevee",slots:4,stock:10,icon:"✧",color:"#f5c490"},
+        {id:"magikarp-hunt",name:"Magikarp Hunt",brief:"Find 4 different Magikarp cards",kind:"name",target:"Magikarp",slots:4,stock:10,icon:"≋",color:"#9bdedc"}
       ]},
-    {name:"Grand Card Convention",place:"The main floor",focus:"4 versions of one Pokémon · faster walk",count:100,vendors:8,seconds:8,shoppers:22,slowCharges:1,
+    {name:"Grand Card Convention",difficulty:"Hard",place:"The main floor",focus:"Find 6 versions of one Pokémon",count:100,vendors:8,seconds:8.5,shoppers:22,slowCharges:1,
       goal:"Complete your binder challenge at the biggest show.",
       names:["Main Stage","Silver Cases","Arcade Cards","The Holo Room","Card Society","Late Trade","Private Stock","The Vault"],
       altNames:["Crown Collectibles","Collectors Row","Full Art House","Prize Corner","Evolution Exchange","Crystal Cards","Archive Singles","Master Trade"],
       colors:["#cf6b57","#658ca9","#9663a0","#508f8a","#b98956","#697dbe","#b6586a","#897150"],
       challenges:[
-        {id:"mewtwo-hunt",name:"Mewtwo Hunt",brief:"Find 4 different Mewtwo cards",kind:"name",target:"Mewtwo",slots:4,stock:8,icon:"✦",color:"#c2a5fa"},
-        {id:"charizard-hunt",name:"Charizard Hunt",brief:"Find 4 different Charizard cards",kind:"name",target:"Charizard",slots:4,stock:8,icon:"✹",color:"#ff9b7a"}
+        {id:"mewtwo-hunt",name:"Mewtwo Hunt",brief:"Find 6 different Mewtwo cards",kind:"name",target:"Mewtwo",slots:6,stock:12,icon:"✦",color:"#c2a5fa"},
+        {id:"charizard-hunt",name:"Charizard Hunt",brief:"Find 6 different Charizard cards",kind:"name",target:"Charizard",slots:6,stock:12,icon:"✹",color:"#ff9b7a"}
       ]}
   ];
   const modernIllustrations="Modern IR & SIR";
@@ -134,6 +134,7 @@ const BINDER_DATA = (() => {
 
   function fits(challenge,card) {
     if(challenge.kind==="type") return (card.types || [card.type]).includes(challenge.target);
+    if(card.type==="Trainer"||card.type==="Energy") return false;
     const name=card.name
       .replace(/^.*?[’']s /,"")
       .replace(/^(?:(?:Dark|Light|Shining|Radiant|Flying|Surfing|Detective) )+/i,"");
