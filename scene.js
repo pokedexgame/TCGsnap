@@ -119,7 +119,12 @@ const BinderScene = (() => {
   }
 
   function rememberScan(card,blob) {
-    if(cardFaces.has(card.id)) return;
+    if(cardFaces.has(card.id)) {
+      const source=cardFaces.get(card.id);
+      cardFaces.delete(card.id);
+      cardFaces.set(card.id,source);
+      return;
+    }
     while(cardFaces.size>=360) {
       const [id,source]=cardFaces.entries().next().value;
       if(source.startsWith("blob:")) URL.revokeObjectURL(source);

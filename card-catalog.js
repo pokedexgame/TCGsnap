@@ -577,7 +577,20 @@ const BINDER_CARD_CATALOG = [
   ["swsh10.5-011","Radiant Charizard","Fire","Pokémon GO","11","Radiant Rare",3,"Charizard","https://assets.tcgdex.net/en/swsh/swsh10.5/011","https://images.pokemontcg.io/pgo/11.png"],
   ["swsh10.5-030","Mewtwo V","Psychic","Pokémon GO","30","Rare Holo V",2,"Mewtwo","https://assets.tcgdex.net/en/swsh/swsh10.5/030","https://images.pokemontcg.io/pgo/30.png"],
   ["swsh10.5-079","Mewtwo VSTAR","Psychic","Pokémon GO","79","Rare Rainbow",3,"Mewtwo","https://assets.tcgdex.net/en/swsh/swsh10.5/079","https://images.pokemontcg.io/pgo/79.png"],
-  ["swsh3-20","Charizard VMAX","Fire","Darkness Ablaze","20","Rare Holo VMAX",3,"Charizard","https://assets.tcgdex.net/en/swsh/swsh3/20","https://images.pokemontcg.io/swsh3/20.png"]
+  ["swsh3-20","Charizard VMAX","Fire","Darkness Ablaze","20","Rare Holo VMAX",3,"Charizard","https://assets.tcgdex.net/en/swsh/swsh3/20","https://images.pokemontcg.io/swsh3/20.png"],
+  ["basep-8","Mew","Psychic","Wizards Black Star Promos","8","Promo",2,"Mew","https://assets.tcgdex.net/en/base/basep/8","https://images.pokemontcg.io/basep/8.png"],
+  ["basep-9","Mew","Psychic","Wizards Black Star Promos","9","Promo",2,"Mew","https://assets.tcgdex.net/en/base/basep/9","https://images.pokemontcg.io/basep/9.png"],
+  ["base5-68","Squirtle","Water","Team Rocket","68","Common",1,"Squirtle","https://assets.tcgdex.net/en/base/base5/68","https://images.pokemontcg.io/base5/68.png"],
+  ["sv03.5-001","Bulbasaur","Grass","151","1","Common",1,"Bulbasaur","https://assets.tcgdex.net/en/sv/sv03.5/001","https://images.pokemontcg.io/sv3pt5/1.png"],
+  ["sv03.5-004","Charmander","Fire","151","4","Common",1,"Charmander","https://assets.tcgdex.net/en/sv/sv03.5/004","https://images.pokemontcg.io/sv3pt5/4.png"],
+  ["sv03.5-007","Squirtle","Water","151","7","Common",1,"Squirtle","https://assets.tcgdex.net/en/sv/sv03.5/007","https://images.pokemontcg.io/sv3pt5/7.png"],
+  ["sv03.5-151","Mew ex","Psychic","151","151","Double Rare",2,"Mew","https://assets.tcgdex.net/en/sv/sv03.5/151","https://images.pokemontcg.io/sv3pt5/151.png"],
+  ["sv03.5-168","Charmander","Fire","151","168","Illustration Rare",3,"Charmander","https://assets.tcgdex.net/en/sv/sv03.5/168","https://images.pokemontcg.io/sv3pt5/168.png"],
+  ["swsh10.5-008","Charmander","Fire","Pokémon GO","8","Common",1,"Charmander","https://assets.tcgdex.net/en/swsh/swsh10.5/008","https://images.pokemontcg.io/pgo/8.png"],
+  ["swsh10.5-015","Squirtle","Water","Pokémon GO","15","Common",1,"Squirtle","https://assets.tcgdex.net/en/swsh/swsh10.5/015","https://images.pokemontcg.io/pgo/15.png"],
+  ["sm3-18","Charmander","Fire","Burning Shadows","18","Common",1,"Charmander","https://assets.tcgdex.net/en/sm/sm3/18","https://images.pokemontcg.io/sm3/18.png"],
+  ["swsh3-69","Mew V","Psychic","Darkness Ablaze","69","Rare Holo V",2,"Mew","https://assets.tcgdex.net/en/swsh/swsh3/69","https://images.pokemontcg.io/swsh3/69.png"],
+  ["xy12-53","Mew","Psychic","Evolutions","53","Rare Holo",2,"Mew","https://assets.tcgdex.net/en/xy/xy12/53","https://images.pokemontcg.io/xy12/53.png"]
 ];
 
 // English set release years from the TCGdex sets index.

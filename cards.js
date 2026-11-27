@@ -9,6 +9,7 @@ const BINDER_DATA = (() => {
   const byId = new Map(cards.map(card=>[card.id,card]));
   const rarityText = {1:"Standard",2:"Rare",3:"Showpiece"};
   const points = {1:100,2:150,3:220};
+  const chaseBonus=50;
   const scoringYear=new Date().getUTCFullYear();
   const specialIllustration=/^(?:special[\s-]+illustration(?:[\s-]+rare)?|sir)$/i;
   const confirmedSirs=new Set(cards.filter(card=>specialIllustration.test(card.printedRarity)).map(card=>card.id));
@@ -34,6 +35,17 @@ const BINDER_DATA = (() => {
     return points[sir?3:card.rarity]+vintageBonus(card)+sir;
   }
 
+  const legendaryPokemon=[
+    "Articuno","Zapdos","Moltres","Mewtwo","Raikou","Entei","Suicune","Lugia","Ho-Oh",
+    "Regirock","Regice","Registeel","Latias","Latios","Kyogre","Groudon","Rayquaza",
+    "Uxie","Mesprit","Azelf","Dialga","Palkia","Heatran","Regigigas","Giratina","Cresselia",
+    "Cobalion","Terrakion","Virizion","Tornadus","Thundurus","Landorus","Reshiram","Zekrom","Kyurem",
+    "Xerneas","Yveltal","Zygarde","Type: Null","Silvally","Tapu Koko","Tapu Lele","Tapu Bulu","Tapu Fini",
+    "Cosmog","Cosmoem","Solgaleo","Lunala","Necrozma","Zacian","Zamazenta","Eternatus","Kubfu","Urshifu",
+    "Regieleki","Regidrago","Glastrier","Spectrier","Calyrex","Enamorus","Wo-Chien","Chien-Pao","Ting-Lu",
+    "Chi-Yu","Koraidon","Miraidon","Okidogi","Munkidori","Fezandipiti","Ogerpon","Terapagos"
+  ];
+
   const shows = [
     {name:"Local Trade Night",difficulty:"Easy",focus:"Collect 6 cards of one type",count:54,vendors:6,seconds:10,shoppers:8,slowCharges:2,
       names:["First Pull","Sleeve Shop","Kanto Corner","Trade Table","Binder Club","Last Call"],
@@ -54,13 +66,16 @@ const BINDER_DATA = (() => {
         {id:"eevee-hunt",name:"Eevee Hunt",brief:"Find 4 different Eevee cards",kind:"name",target:"Eevee",slots:4,stock:10,icon:"✧",color:"#f5c490"},
         {id:"magikarp-hunt",name:"Magikarp Hunt",brief:"Find 4 different Magikarp cards",kind:"name",target:"Magikarp",slots:4,stock:10,icon:"≋",color:"#9bdedc"}
       ]},
-    {name:"Grand Card Convention",difficulty:"Hard",focus:"Find 6 versions of one Pokémon",count:100,vendors:8,seconds:8.5,shoppers:22,slowCharges:1,
+    {name:"Grand Card Convention",difficulty:"Hard",focus:"Collect 6 cards for a themed binder",count:100,vendors:8,seconds:8.5,shoppers:22,slowCharges:1,
       names:["Main Stage","Silver Cases","Arcade Cards","The Holo Room","Card Society","Late Trade","Private Stock","The Vault"],
       altNames:["Crown Collectibles","Collectors Row","Full Art House","Prize Corner","Evolution Exchange","Crystal Cards","Archive Singles","Master Trade"],
       colors:["#cf6b57","#658ca9","#9663a0","#508f8a","#b98956","#697dbe","#b6586a","#897150"],
       challenges:[
         {id:"mewtwo-hunt",name:"Mewtwo Hunt",brief:"Find 6 different Mewtwo cards",kind:"name",target:"Mewtwo",slots:6,stock:12,icon:"✦",color:"#c2a5fa"},
-        {id:"charizard-hunt",name:"Charizard Hunt",brief:"Find 6 different Charizard cards",kind:"name",target:"Charizard",slots:6,stock:12,icon:"✹",color:"#ff9b7a"}
+        {id:"charizard-hunt",name:"Charizard Hunt",brief:"Find 6 different Charizard cards",kind:"name",target:"Charizard",slots:6,stock:12,icon:"✹",color:"#ff9b7a"},
+        {id:"legendary-theme",name:"Legendary Binder",brief:"Collect 6 different Legendary Pokémon cards",kind:"theme",targets:legendaryPokemon,slots:6,stock:12,icon:"★",color:"#ffdc76"},
+        {id:"mew-pair-theme",name:"Mew & Mewtwo Binder",brief:"Collect 6 different cards featuring Mew or Mewtwo",kind:"theme",targets:["Mew","Mewtwo"],slots:6,stock:12,icon:"✦",color:"#e0b6f3"},
+        {id:"kanto-theme",name:"Kanto Starters Binder",brief:"Collect 6 different cards featuring Bulbasaur, Charmander, or Squirtle",kind:"theme",targets:["Bulbasaur","Charmander","Squirtle"],slots:6,stock:12,icon:"✿",color:"#a2e4ad"}
       ]}
   ];
   const modernIllustrations="Modern IR & SIR";
@@ -73,7 +88,7 @@ const BINDER_DATA = (() => {
   };
   const specialties={
     [modernIllustrations](card) {
-      return sirBonus(card)>0||/^illustration(?:[\s-]+rare)?$/i.test(card.printedRarity?.trim());
+      return sirBonus(card)>0||isIllustrationRare(card);
     },
     Vintage(card) {
       const year=releaseYear(card);
@@ -89,6 +104,10 @@ const BINDER_DATA = (() => {
       return /\bpromo\b/i.test(card.printedRarity) || /\bpromos?\b/i.test(card.set);
     }
   };
+
+  function isIllustrationRare(card) {
+    return /^illustration(?:[\s-]+rare)?$/i.test(card.printedRarity?.trim());
+  }
 
   function specialtyStock(cards,label,count) {
     const options=cards.filter(specialties[label]);
@@ -129,14 +148,33 @@ const BINDER_DATA = (() => {
     return seed===undefined?vendors:shuffle(vendors,rng(seed^0x426f6f74));
   }
 
+  function matchingPokemon(card,targets) {
+    if(card.type==="Trainer"||card.type==="Energy") return;
+    const names=card.name.split(" & ").map(name=>name.replace(/^.*?[’']s /,"")
+      .replace(/^(?:(?:Dark|Light|Shining|Radiant|Flying|Surfing|Detective|Alolan|Galarian|Hisuian|Paldean|Ancient|Mega|M|Ultra|Origin Forme|Single Strike|Rapid Strike|Ice Rider|Shadow Rider) )+/i,""));
+    return names.map(name=>targets.find(target=>name===target||name.startsWith(target+" ")||name.startsWith(target+"-"))).find(Boolean);
+  }
+
   function fits(challenge,card) {
     if(challenge.kind==="type") return (card.types || [card.type]).includes(challenge.target);
-    if(card.type==="Trainer"||card.type==="Energy") return false;
-    const name=card.name
-      .replace(/^.*?[’']s /,"")
-      .replace(/^(?:(?:Dark|Light|Shining|Radiant|Flying|Surfing|Detective) )+/i,"");
-    const target=challenge.target;
-    return name===target || name.startsWith(target+" ") || name.startsWith(target+"-");
+    return Boolean(matchingPokemon(card,challenge.targets??[challenge.target]));
+  }
+
+  function prioritizeVariety(challenge,cards) {
+    if(challenge.kind!=="theme") return cards;
+    const counts=new Map();
+    return [...new Set(cards)].map(card=>{
+      const pokemon=matchingPokemon(card,challenge.targets);
+      const rank=counts.get(pokemon)||0;
+      counts.set(pokemon,rank+1);
+      return {card,rank};
+    }).sort((a,b)=>a.rank-b.rank).map(item=>item.card);
+  }
+
+  function themeBonus(challenge,cards) {
+    if(challenge.kind!=="theme") return 0;
+    const distinct=new Set(cards.map(card=>matchingPokemon(card,challenge.targets)).filter(Boolean));
+    return Math.max(0,distinct.size-1)*30;
   }
 
   function featured(challenge) {
@@ -153,7 +191,8 @@ const BINDER_DATA = (() => {
     const planned=new Map();
     const reserveNonSirs=matches.filter(card=>!sirBonus(card)).length>=challenge.slots;
     let sirCount=0;
-    for(const card of [...favorites,ranked[0],ranked[ranked.length-1],...matches]) {
+    const options=prioritizeVariety(challenge,[...favorites,ranked[0],ranked[ranked.length-1],...matches]);
+    for(const card of options) {
       if(!ids.has(card.id)||planned.has(card.id)) continue;
       const isSir=Boolean(sirBonus(card));
       if(isSir&&reserveNonSirs&&sirCount>=challenge.stock-challenge.slots) continue;
@@ -187,12 +226,19 @@ const BINDER_DATA = (() => {
       const opposite=boothIds[i^1];
       const prev=boothIds[i-2];
       const next=boothIds[i+2];
-      const previousAlongSide=boothIds[(i^1)-2];
-      const nextAlongSide=boothIds[(i^1)+2];
-      const nearby=card=>6*Number(opposite.has(card.id))
-        +2*Number(prev?.has(card.id)||next?.has(card.id)||false)
-        +Number(previousAlongSide?.has(card.id)||nextAlongSide?.has(card.id)||false);
+      const previousAcross=boothIds[(i^1)-2];
+      const nextAcross=boothIds[(i^1)+2];
+      const nearby=({id})=>8*Number(opposite.has(id))
+        +3*(Number(Boolean(prev?.has(id)))+Number(Boolean(next?.has(id))))
+        +Number(Boolean(previousAcross?.has(id)))+Number(Boolean(nextAcross?.has(id)));
       return (a,b)=>nearby(a)-nearby(b) || (visits.get(a.id)||0)-(visits.get(b.id)||0);
+    }
+    function placeDisplay(boothIndex,slots,cards) {
+      cards.forEach((card,index)=>{
+        booths[boothIndex][slots[index]]=card;
+        boothIds[boothIndex].add(card.id);
+        visits.set(card.id,(visits.get(card.id)||0)+1);
+      });
     }
     for(const [i,booth] of booths.entries()) {
       const specialty=vendorSpecialties[vendorOrder[i].name];
@@ -200,12 +246,17 @@ const BINDER_DATA = (() => {
       const present=boothIds[i],opposite=boothIds[i^1];
       const frontSlots=shuffle(booth.slice(0,12).flatMap((card,index)=>card?[]:[index]),random).slice(0,6);
       const available=filler.filter(card=>!present.has(card.id)&&!opposite.has(card.id)).sort(compareFor(i));
-      const display=specialtyStock(available,specialty,frontSlots.length);
-      display.forEach((card,index)=>{
-        booth[frontSlots[index]]=card;
-        present.add(card.id);
-        visits.set(card.id,(visits.get(card.id)||0)+1);
-      });
+      placeDisplay(i,frontSlots,specialtyStock(available,specialty,frontSlots.length));
+    }
+    const illustrations=filler.filter(isIllustrationRare);
+    for(const [i,booth] of booths.entries()) {
+      const front=booth.slice(0,12);
+      const count=front.filter(card=>card&&isIllustrationRare(card)).length;
+      const needed=Math.max(0,2-count);
+      if(!needed) continue;
+      const slots=shuffle(front.flatMap((card,index)=>card?[]:[index]),random).slice(0,needed);
+      const available=illustrations.filter(card=>!boothIds[i].has(card.id)).sort(compareFor(i));
+      placeDisplay(i,slots,available.slice(0,slots.length));
     }
     for(const [i,booth] of booths.entries()) {
       const present=boothIds[i];
@@ -228,14 +279,18 @@ const BINDER_DATA = (() => {
     return booths;
   }
 
-  function gradeTarget(challenge,stock) {
+  function matchingStock(challenge,stock) {
     const matches=new Map();
     for(const booth of stock) {
       for(const card of booth) {
         if(fits(challenge,card)) matches.set(card.id,card);
       }
     }
-    const sorted=[...matches.values()].sort((a,b)=>cardPoints(a)-cardPoints(b));
+    return matches;
+  }
+
+  function gradeTarget(challenge,stock) {
+    const sorted=[...matchingStock(challenge,stock).values()].sort((a,b)=>cardPoints(a)-cardPoints(b));
     const sum=values=>values.reduce((total,value)=>total+value,0);
     const low=sum(sorted.slice(0,challenge.slots).map(cardPoints));
     const high=sum(sorted.slice(-challenge.slots).map(cardPoints));
@@ -244,14 +299,11 @@ const BINDER_DATA = (() => {
     return withoutSirs.length===challenge.slots?Math.min(target,sum(withoutSirs.map(cardPoints))):target;
   }
 
-  function chooseChase(challenge,stock,seed,badges) {
-    if(seed%2!==0) return null;
-    const matches=new Map();
-    for(const card of stock.flat()) {
-      if(!badges.has(card.id)&&fits(challenge,card)&&cardPoints(card)>=220) matches.set(card.id,card);
-    }
-    const options=[...matches.values()].sort((a,b)=>cardPoints(b)-cardPoints(a)).slice(0,3);
-    return options[Math.floor(rng(seed^0x536e6170)()*options.length)]??null;
+  function chooseChases(challenge,stock,favorites) {
+    const matches=matchingStock(challenge,stock);
+    const featured=favorites.map(card=>matches.get(card.id)).filter(Boolean);
+    const ranked=[...matches.values()].sort((a,b)=>cardPoints(b)-cardPoints(a));
+    return prioritizeVariety(challenge,[...new Set([...featured,...ranked])]).slice(0,3);
   }
 
   function letterGrade(matching,slots,score,target) {
@@ -261,13 +313,14 @@ const BINDER_DATA = (() => {
     return "F";
   }
 
-  function testPick(challenge, pick, seen) {
+  function testPick(challenge, pick, seen, chaseIds) {
     if (!pick) return {label:"Empty slot",points:0};
     const card = pick.face;
-    if(!fits(challenge,card)) return {label:`Needs ${challenge.target}`,points:0};
+    if(!fits(challenge,card)) return {label:challenge.kind==="theme"?"Doesn’t match the theme":`Needs ${challenge.target}`,points:0};
     if(seen.has(card.id)) return {label:"Duplicate printing",points:0};
     seen.add(card.id);
-    return {label:"Matches your challenge",points:cardPoints(card),vintage:vintageBonus(card),sir:sirBonus(card)};
+    const chase=chaseIds?.has(card.id)?chaseBonus:0;
+    return {label:"Matches your challenge",points:cardPoints(card)+chase,vintage:vintageBonus(card),sir:sirBonus(card),chase};
   }
-  return {cards,byId,shows,rarityText,vendorSpecialties,vendorLayout,specialties,specialtyStock,cardPoints,vintageBonus,sirBonus,rng,shuffle,fits,featured,selectTargets,makeStock,gradeTarget,chooseChase,letterGrade,testPick};
+  return {cards,byId,shows,rarityText,vendorSpecialties,vendorLayout,specialties,specialtyStock,isIllustrationRare,cardPoints,vintageBonus,sirBonus,rng,shuffle,fits,featured,selectTargets,makeStock,gradeTarget,chooseChases,chaseBonus,themeBonus,letterGrade,testPick};
 })();
