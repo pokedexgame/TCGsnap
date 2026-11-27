@@ -35,35 +35,35 @@ const BINDER_DATA = (() => {
   }
 
   const shows = [
-    {name:"Local Trade Night",place:"The community hall",focus:"Type binders",count:54,vendors:6,seconds:10,shoppers:8,slowCharges:2,
-      story:"A local collector hands you an empty binder. Fill a page in one pass to earn a spot at the regional show.",
+    {name:"Local Trade Night",place:"The community hall",focus:"Collect 6 cards of one type",count:54,vendors:6,seconds:10,shoppers:8,slowCharges:2,
+      goal:"Complete your binder challenge to unlock Regional Expo.",
       names:["First Pull","Sleeve Shop","Kanto Corner","Trade Table","Binder Club","Last Call"],
       altNames:["Pocket Pulls","Foil House","Card Cabin","Rare & Ready","The Trainer Table","Print Club"],
       colors:["#d46b53","#5688a9","#796cac","#578d7f","#c69a5d","#a35a77"],
       challenges:[
-        {id:"water",name:"Water Type Binder",brief:"Six different Water cards",kind:"type",target:"Water",slots:6,stock:24,icon:"≈",color:"#8ad5f5"},
-        {id:"electric",name:"Electric Type Binder",brief:"Six different Lightning cards",kind:"type",target:"Lightning",slots:6,stock:24,icon:"ϟ",color:"#ffdc59"},
-        {id:"fire",name:"Fire Type Binder",brief:"Six different Fire cards",kind:"type",target:"Fire",slots:6,stock:24,icon:"✹",color:"#ff9b7a"},
-        {id:"psychic",name:"Psychic Type Binder",brief:"Six different Psychic cards",kind:"type",target:"Psychic",slots:6,stock:24,icon:"✦",color:"#c2a5fa"}
+        {id:"water",name:"Water Type Binder",brief:"Collect 6 different Water-type cards",kind:"type",target:"Water",slots:6,stock:24,icon:"≈",color:"#8ad5f5"},
+        {id:"electric",name:"Lightning Type Binder",brief:"Collect 6 different Lightning-type cards",kind:"type",target:"Lightning",slots:6,stock:24,icon:"ϟ",color:"#ffdc59"},
+        {id:"fire",name:"Fire Type Binder",brief:"Collect 6 different Fire-type cards",kind:"type",target:"Fire",slots:6,stock:24,icon:"✹",color:"#ff9b7a"},
+        {id:"psychic",name:"Psychic Type Binder",brief:"Collect 6 different Psychic-type cards",kind:"type",target:"Psychic",slots:6,stock:24,icon:"✦",color:"#c2a5fa"}
       ]},
-    {name:"Regional Expo",place:"The exhibition hall",focus:"Pokémon hunts",count:72,vendors:7,seconds:9,shoppers:14,slowCharges:1,
-      story:"The expo crew saw your binder. Track down four different printings of your assigned Pokémon to earn a convention pass.",
+    {name:"Regional Expo",place:"The exhibition hall",focus:"Find 4 versions of one Pokémon",count:72,vendors:7,seconds:9,shoppers:14,slowCharges:1,
+      goal:"Complete your binder challenge to unlock the Grand Card Convention.",
       names:["Expo Singles","Night Market","Wave Traders","The Card Bar","Rare Supply","Prism Cards","Lobby Trades"],
       altNames:["Holo Exchange","Route 25 Cards","Gold Leaf","Shiny Shelf","Indigo Trades","Card Atlas","Toploader Shop"],
       colors:["#586fb7","#c96a6e","#508c9b","#9674b5","#bd9161","#5f9a7b","#905a91"],
       challenges:[
-        {id:"pikachu-hunt",name:"Pikachu Hunt",brief:"Four distinct Pikachu printings",kind:"name",target:"Pikachu",slots:4,stock:8,icon:"ϟ",color:"#ffdc59"},
-        {id:"eevee-hunt",name:"Eevee Hunt",brief:"Four distinct Eevee printings",kind:"name",target:"Eevee",slots:4,stock:8,icon:"✧",color:"#f5c490"},
-        {id:"magikarp-hunt",name:"Magikarp Hunt",brief:"Four distinct Magikarp printings",kind:"name",target:"Magikarp",slots:4,stock:8,icon:"≋",color:"#9bdedc"}
+        {id:"pikachu-hunt",name:"Pikachu Hunt",brief:"Find 4 different Pikachu cards",kind:"name",target:"Pikachu",slots:4,stock:8,icon:"ϟ",color:"#ffdc59"},
+        {id:"eevee-hunt",name:"Eevee Hunt",brief:"Find 4 different Eevee cards",kind:"name",target:"Eevee",slots:4,stock:8,icon:"✧",color:"#f5c490"},
+        {id:"magikarp-hunt",name:"Magikarp Hunt",brief:"Find 4 different Magikarp cards",kind:"name",target:"Magikarp",slots:4,stock:8,icon:"≋",color:"#9bdedc"}
       ]},
-    {name:"Grand Card Convention",place:"The main floor",focus:"Scarce Pokémon hunts",count:100,vendors:8,seconds:8,shoppers:22,slowCharges:1,
-      story:"The convention floor is packed. Check both sides to find your target Pokémon and hunt down its highest-scoring printings.",
+    {name:"Grand Card Convention",place:"The main floor",focus:"4 versions of one Pokémon · faster walk",count:100,vendors:8,seconds:8,shoppers:22,slowCharges:1,
+      goal:"Complete your binder challenge at the biggest show.",
       names:["Main Stage","Silver Cases","Arcade Cards","The Holo Room","Card Society","Late Trade","Private Stock","The Vault"],
       altNames:["Crown Collectibles","Collectors Row","Full Art House","Prize Corner","Evolution Exchange","Crystal Cards","Archive Singles","Master Trade"],
       colors:["#cf6b57","#658ca9","#9663a0","#508f8a","#b98956","#697dbe","#b6586a","#897150"],
       challenges:[
-        {id:"mewtwo-hunt",name:"Mewtwo Hunt",brief:"Four distinct Mewtwo printings",kind:"name",target:"Mewtwo",slots:4,stock:8,icon:"✦",color:"#c2a5fa"},
-        {id:"charizard-hunt",name:"Charizard Hunt",brief:"Four distinct Charizard printings",kind:"name",target:"Charizard",slots:4,stock:8,icon:"✹",color:"#ff9b7a"}
+        {id:"mewtwo-hunt",name:"Mewtwo Hunt",brief:"Find 4 different Mewtwo cards",kind:"name",target:"Mewtwo",slots:4,stock:8,icon:"✦",color:"#c2a5fa"},
+        {id:"charizard-hunt",name:"Charizard Hunt",brief:"Find 4 different Charizard cards",kind:"name",target:"Charizard",slots:4,stock:8,icon:"✹",color:"#ff9b7a"}
       ]}
   ];
   const modernIllustrations="Modern IR & SIR";
@@ -269,7 +269,7 @@ const BINDER_DATA = (() => {
     if(!fits(challenge,card)) return {label:`Needs ${challenge.target}`,points:0};
     if(seen.has(card.id)) return {label:"Duplicate printing",points:0};
     seen.add(card.id);
-    return {label:"Fits the brief",points:cardPoints(card),vintage:vintageBonus(card),sir:sirBonus(card)};
+    return {label:"Matches your challenge",points:cardPoints(card),vintage:vintageBonus(card),sir:sirBonus(card)};
   }
   return {cards,byId,shows,rarityText,vendorSpecialties,vendorLayout,specialties,specialtyStock,cardPoints,vintageBonus,sirBonus,rng,shuffle,fits,featured,selectTargets,makeStock,gradeTarget,chooseChase,letterGrade,testPick};
 })();

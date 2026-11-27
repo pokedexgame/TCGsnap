@@ -121,7 +121,7 @@ function updateSound() {
 function renderMenu() {
   const picked=show();
   $("chapter").textContent=`${picked.name} · ${picked.place}`;
-  $("story").textContent=picked.story;
+  $("showGoal").textContent=picked.goal;
   $("showTime").textContent=`${picked.seconds}s per stop`;
   $("showStock").textContent=`${picked.vendors*2} booths · ${picked.count} cards per booth`;
   $("startBtn").disabled=!ready;
@@ -345,7 +345,7 @@ function review() {
   $("results").hidden=false;
   $("resultShow").textContent=`${show().name} · ${session.name}`;
   $("resultsTitle").textContent=complete?"Binder complete":"Binder review";
-  $("resultSummary").textContent=`${matching} of ${session.slots} slots met the challenge.`;
+  $("resultSummary").textContent=`${matching} of ${session.slots} binder slots filled with matching cards.`;
   $("grade").textContent=grade;
   $("grade").dataset.letter=grade;
   $("grade").setAttribute("aria-label",`Grade ${grade}`);
@@ -375,7 +375,7 @@ function review() {
     return box;
   });
   $("reviews").replaceChildren(...rows);
-  $("status").textContent=`Grade ${grade}. ${matching} of ${session.slots} slots met the challenge. ${score} points.${newBadge?" Chase badge earned.":""}`;
+  $("status").textContent=`Grade ${grade}. ${$("resultSummary").textContent} ${score} points.${newBadge?" Chase badge earned.":""}`;
   (saveButton.hidden?$("retryBtn"):saveButton).focus({preventScroll:true});
   playTone(complete?"success":"end");
 }
@@ -766,15 +766,22 @@ function renderBriefTips(cards) {
     return tile;
   }));
 }
+function describeGoal(challenge,copies) {
+  const goal=`${challenge.brief}.`;
+  if(challenge.kind!=="name") return goal;
+  const versions=" Look for different sets or card numbers.";
+  const stock=copies===undefined?"":` There are ${copies} to choose from.`;
+  return goal+versions+stock;
+}
 function successfulBrief(plan) {
   $("briefStart").disabled=false;
   $("briefProgress").value=1;
   $("briefStatus").textContent=plan.message;
   if(plan.challenge.kind==="name") {
     const copies=plan.stock.flat().filter(card=>data.fits(plan.challenge,card)).length;
-    $("briefGoal").textContent=`${plan.challenge.brief}. ${copies} matching cards on the floor.`;
+    $("briefGoal").textContent=describeGoal(plan.challenge,copies);
   }
-  $("briefGrade").textContent=`Fill the binder and score ${fmt.format(plan.gradeTarget)} points to earn an A.`;
+  $("briefGrade").textContent=`For an A, fill every sleeve with a matching card and score ${fmt.format(plan.gradeTarget)} points.`;
   $("briefGrade").hidden=false;
   const chase=plan.chase;
   $("briefChase").hidden=!chase;
@@ -795,8 +802,7 @@ function openBrief(retry=false) {
   $("briefTitle").textContent=challenge.name;
   $("briefIcon").textContent=challenge.icon;
   $("briefIcon").style.setProperty("--brief-color",challenge.color);
-  const availability=showIndex>0?` ${challenge.stock} matching cards on the floor.`:"";
-  $("briefGoal").textContent=`${challenge.brief}.${availability}`;
+  $("briefGoal").textContent=describeGoal(challenge);
   $("briefGrade").hidden=true;
   $("briefChase").hidden=true;
   $("briefStart").disabled=true;
