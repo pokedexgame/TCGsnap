@@ -300,7 +300,8 @@ const BINDER_DATA = (() => {
     const high=sum(sorted.slice(-challenge.slots).map(cardPoints));
     const target=Math.ceil((low+(high-low)*.8)/5)*5;
     const withoutSirs=sorted.filter(card=>!sirBonus(card)).slice(-challenge.slots);
-    return withoutSirs.length===challenge.slots?Math.min(target,sum(withoutSirs.map(cardPoints))):target;
+    const cappedTarget=withoutSirs.length===challenge.slots?Math.min(target,sum(withoutSirs.map(cardPoints))):target;
+    return Math.ceil(cappedTarget*.97/5)*5;
   }
 
   function chooseChases(challenge,stock,favorites) {
