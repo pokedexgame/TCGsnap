@@ -1,7 +1,7 @@
 "use strict";
 const prefix=`tcg-snap-shell-${new URL(self.registration.scope).pathname}-`;
-const cacheName=prefix+"v23";
-const assets=["./","./index.html","./style.css?v=15","./card-catalog.js?v=9","./cards.js?v=18","./card-source.js?v=7","./scene.js?v=12","./game.js?v=19","./manifest.webmanifest?v=4",
+const cacheName=prefix+"v24";
+const assets=["./","./index.html","./style.css?v=16","./card-catalog.js?v=9","./cards.js?v=18","./card-source.js?v=7","./scene.js?v=12","./game.js?v=19","./manifest.webmanifest?v=4",
   "./icons/icon-192.png?v=2","./icons/icon-512.png?v=2","./icons/icon-maskable-512.png?v=2"];
 
 self.addEventListener("install",event => {
