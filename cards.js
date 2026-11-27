@@ -35,8 +35,7 @@ const BINDER_DATA = (() => {
   }
 
   const shows = [
-    {name:"Local Trade Night",difficulty:"Easy",place:"The community hall",focus:"Collect 6 cards of one type",count:54,vendors:6,seconds:10,shoppers:8,slowCharges:2,
-      goal:"Complete your binder challenge to unlock Regional Expo.",
+    {name:"Local Trade Night",difficulty:"Easy",focus:"Collect 6 cards of one type",count:54,vendors:6,seconds:10,shoppers:8,slowCharges:2,
       names:["First Pull","Sleeve Shop","Kanto Corner","Trade Table","Binder Club","Last Call"],
       altNames:["Pocket Pulls","Foil House","Card Cabin","Rare & Ready","The Trainer Table","Print Club"],
       colors:["#d46b53","#5688a9","#796cac","#578d7f","#c69a5d","#a35a77"],
@@ -46,8 +45,7 @@ const BINDER_DATA = (() => {
         {id:"fire",name:"Fire Type Binder",brief:"Collect 6 different Fire-type cards",kind:"type",target:"Fire",slots:6,stock:24,icon:"✹",color:"#ff9b7a"},
         {id:"psychic",name:"Psychic Type Binder",brief:"Collect 6 different Psychic-type cards",kind:"type",target:"Psychic",slots:6,stock:24,icon:"✦",color:"#c2a5fa"}
       ]},
-    {name:"Regional Expo",difficulty:"Normal",place:"The exhibition hall",focus:"Find 4 versions of one Pokémon",count:72,vendors:7,seconds:9,shoppers:14,slowCharges:1,
-      goal:"Complete your binder challenge to unlock the Grand Card Convention.",
+    {name:"Regional Expo",difficulty:"Normal",focus:"Find 4 versions of one Pokémon",count:72,vendors:7,seconds:9,shoppers:14,slowCharges:1,
       names:["Expo Singles","Night Market","Wave Traders","The Card Bar","Rare Supply","Prism Cards","Lobby Trades"],
       altNames:["Holo Exchange","Route 25 Cards","Gold Leaf","Shiny Shelf","Indigo Trades","Card Atlas","Toploader Shop"],
       colors:["#586fb7","#c96a6e","#508c9b","#9674b5","#bd9161","#5f9a7b","#905a91"],
@@ -56,8 +54,7 @@ const BINDER_DATA = (() => {
         {id:"eevee-hunt",name:"Eevee Hunt",brief:"Find 4 different Eevee cards",kind:"name",target:"Eevee",slots:4,stock:10,icon:"✧",color:"#f5c490"},
         {id:"magikarp-hunt",name:"Magikarp Hunt",brief:"Find 4 different Magikarp cards",kind:"name",target:"Magikarp",slots:4,stock:10,icon:"≋",color:"#9bdedc"}
       ]},
-    {name:"Grand Card Convention",difficulty:"Hard",place:"The main floor",focus:"Find 6 versions of one Pokémon",count:100,vendors:8,seconds:8.5,shoppers:22,slowCharges:1,
-      goal:"Complete your binder challenge at the biggest show.",
+    {name:"Grand Card Convention",difficulty:"Hard",focus:"Find 6 versions of one Pokémon",count:100,vendors:8,seconds:8.5,shoppers:22,slowCharges:1,
       names:["Main Stage","Silver Cases","Arcade Cards","The Holo Room","Card Society","Late Trade","Private Stock","The Vault"],
       altNames:["Crown Collectibles","Collectors Row","Full Art House","Prize Corner","Evolution Exchange","Crystal Cards","Archive Singles","Master Trade"],
       colors:["#cf6b57","#658ca9","#9663a0","#508f8a","#b98956","#697dbe","#b6586a","#897150"],

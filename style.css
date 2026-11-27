@@ -11,9 +11,10 @@ button:disabled{cursor:default}
 .menu{min-height:100%;display:flex;flex-direction:column;background:linear-gradient(90deg,#0a1020f2 0%,#0a1020db 34%,#0a1020bd 69%,#0a1020d4 100%),linear-gradient(0deg,#090e18e6 0%,transparent 48%,#090e1860 100%)}
 .topbar,.menu-content{width:min(1340px,100%);margin-inline:auto;padding-inline:clamp(20px,5vw,72px)}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:clamp(15px,3vh,32px);padding-bottom:12px}
-.wordmark{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;line-height:1.15;color:#dedce0}
-.wordmark strong{color:var(--ink);font-size:15px}
-.mark{display:grid;place-items:center;background:var(--gold);color:#23202a;width:40px;height:40px;border-radius:10px;font-weight:1000;font-style:italic;font-size:17px;letter-spacing:-1px;transform:rotate(-7deg);box-shadow:2px 3px 0 #426ec8}
+.mark{display:grid;place-content:center;gap:2px;flex:none;width:48px;height:48px;border-radius:11px;
+  background:var(--gold);color:#23202a;font-size:13px;font-weight:1000;font-style:italic;line-height:.9;
+  letter-spacing:-.035em;text-align:center;transform:rotate(-7deg);box-shadow:2px 3px 0 #426ec8}
+.mark span:first-child{font-size:1.25em}
 .tools{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .utility,.primary,.binder-btn,.turn-controls button{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#202633dd;color:var(--ink);font-weight:720;font-size:.875rem;line-height:1.2;min-height:42px}
 .utility:hover,.binder-btn:hover,.turn-controls button:hover{background:#374052}
@@ -29,12 +30,10 @@ h1{font-size:clamp(4.4rem,8vw,8.5rem);font-weight:1000;line-height:.78;letter-sp
 .game-goal{margin-top:24px;font-size:1.25rem;font-weight:780;line-height:1.35}
 .game-how{margin-top:8px;font-size:.96rem;line-height:1.5}
 .choices-pane{background:#141e33f5;border:1px solid #8aa9e85c;border-radius:18px;box-shadow:0 14px 60px #070a1375;padding:clamp(15px,2vw,24px)}
-.choices-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px}
+.choices-heading{margin-bottom:14px}
 h2{font-size:1.55rem;line-height:1.15;letter-spacing:-.025em}
-.choices-heading>span{font-size:.8rem;color:#c5c9d7;white-space:nowrap}
 .start{display:flex;justify-content:space-between;width:100%;padding:13px 14px;margin-top:15px;font-size:1rem}
 .start span{font-size:.78rem;font-weight:800;align-self:center}
-.menu-tip{font-size:.8rem;color:#c5c7d3;line-height:1.4;margin:11px 0 0}
 .show-nav{display:grid;gap:7px;margin-bottom:13px}
 .show-nav button{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:9px;background:#1c2940;color:#f4f4f8;border:1px solid #9dbcec36;padding:9px 12px;border-radius:9px;min-width:0;min-height:49px}
 .show-nav button[aria-current="true"]{border-color:var(--blue);background:#233a61;box-shadow:inset 3px 0 var(--gold)}
@@ -192,9 +191,7 @@ h1{font-size:clamp(2.7rem,11vw,5.3rem);line-height:.91}
 }
 @media(max-width:530px){
 .topbar,.menu-content{padding-inline:13px}
-.wordmark{gap:6px;font-size:10px}
-.wordmark strong{font-size:12px}
-.mark{width:31px;height:31px;font-size:14px}
+.mark{width:42px;height:42px;font-size:11px}
 .tools{gap:5px}
 .tools .utility{font-size:.71rem;padding:6px 8px;min-height:34px}
 .objective{min-width:0;max-width:48vw;padding:7px 8px}
@@ -242,7 +239,6 @@ h1{font-size:clamp(3rem,8vw,5rem)}
 
 #hud:has(#binderBtn[aria-expanded=true]) #pickupToast{bottom:clamp(165px,26vh,275px)}
 
-#showStock{color:#d1d4df;font-size:.88rem;line-height:1.5}
 #briefDialog{width:min(92vw,535px);max-width:92vw}
 .brief-heading{display:flex;align-items:center;gap:12px}
 #briefIcon{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;background:var(--brief-color);font-size:1.55rem;font-weight:900;color:#201c28;flex:none}

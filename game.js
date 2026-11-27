@@ -119,11 +119,6 @@ function updateSound() {
   $("soundBtn").setAttribute("aria-pressed",String(save.sound));
 }
 function renderMenu() {
-  const picked=show();
-  $("chapter").textContent=`${picked.name} · ${picked.place}`;
-  $("showGoal").textContent=picked.goal;
-  $("showTime").textContent=`${picked.seconds}s per stop`;
-  $("showStock").textContent=`${picked.vendors*2} booths · ${picked.count} cards per booth`;
   $("startBtn").disabled=!ready;
   $("collectionCount").textContent=owned.size;
   $("showNav").replaceChildren(...data.shows.map((entry,index) => {
