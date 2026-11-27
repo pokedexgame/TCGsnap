@@ -9,12 +9,12 @@
 <link rel="icon" href="./icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="./icons/icon-192.png?v=2">
 <link rel="manifest" href="./manifest.webmanifest?v=4">
-<link rel="stylesheet" href="./style.css?v=20">
+<link rel="stylesheet" href="./style.css?v=22">
 <script src="./card-catalog.js?v=10" defer></script>
 <script src="./cards.js?v=21" defer></script>
 <script src="./card-source.js?v=7" defer></script>
 <script src="./scene.js?v=13" defer></script>
-<script src="./game.js?v=23" defer></script>
+<script src="./game.js?v=24" defer></script>
 </head>
 <body>
 <canvas id="course" aria-label="First-person card show aisle"></canvas>
@@ -91,10 +91,12 @@
       <span id="briefIcon" aria-hidden="true"></span>
       <div><p class="chapter" id="briefShow"></p><h2 id="briefTitle"></h2></div>
     </div>
-    <p id="briefGoal"></p>
+    <div class="brief-objective">
+      <h3 id="briefGoal"></h3>
+      <p id="briefGoalNote" hidden></p>
+    </div>
     <section id="briefChases" aria-labelledby="briefChasesTitle" hidden>
-      <h3 id="briefChasesTitle">Chase cards</h3>
-      <p>Keep a chase card to earn its bonus and badge. Keep all three for the Chase Trio badge.</p>
+      <h3 id="briefChasesTitle">Collect these chase cards for a bonus</h3>
       <div id="briefCards"></div>
     </section>
     <div class="brief-load" id="briefLoad">

@@ -885,11 +885,6 @@ function renderChaseCards(cards) {
     return tile;
   }));
 }
-function describeGoal(challenge) {
-  const goal=`${challenge.brief}.`;
-  if(challenge.kind==="theme") return goal+" Mix in more Pokémon for a variety bonus.";
-  return challenge.kind==="name"?goal+" Look for different sets or card numbers.":goal;
-}
 function successfulBrief(plan) {
   $("briefStart").disabled=false;
   $("briefLoad").hidden=true;
@@ -906,8 +901,14 @@ function openBrief(retry=false) {
   $("briefShow").textContent=show().name;
   $("briefTitle").textContent=challenge.name;
   $("briefIcon").textContent=challenge.icon;
-  $("briefIcon").style.setProperty("--brief-color",challenge.color);
-  $("briefGoal").textContent=describeGoal(challenge);
+  $("briefDialog").style.setProperty("--brief-color",challenge.color);
+  $("briefGoal").textContent=`${challenge.brief}.`;
+  const goalNote={
+    theme:"Mix in more Pokémon for a variety bonus.",
+    name:"Look for different sets or card numbers."
+  }[challenge.kind];
+  $("briefGoalNote").textContent=goalNote||"";
+  $("briefGoalNote").hidden=!goalNote;
   $("briefLoad").hidden=false;
   renderChaseCards([]);
   $("briefStart").disabled=true;
