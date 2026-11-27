@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101828">
+<meta name="description" content="Walk through a Pokémon card show and pick cards that fit your binder challenge before the walk ends.">
+<title>TCG Snap</title>
+<link rel="icon" href="./icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="./icons/icon-192.png?v=2">
+<link rel="manifest" href="./manifest.webmanifest?v=4">
+<link rel="stylesheet" href="./style.css?v=14">
+<script src="./card-catalog.js?v=8" defer></script>
+<script src="./cards.js?v=13" defer></script>
+<script src="./card-source.js?v=7" defer></script>
+<script src="./scene.js?v=12" defer></script>
+<script src="./game.js?v=16" defer></script>
+</head>
+<body>
+<canvas id="course" aria-label="First-person card show aisle"></canvas>
+<div id="flash" aria-hidden="true"></div>
+<div id="hoverCard" hidden></div>
+<main id="menu" class="screen menu">
+  <header class="topbar">
+    <div class="wordmark"><span class="mark">TS</span><strong>TCG Snap</strong></div>
+    <div class="tools"><button id="collectionBtn" class="utility">Collection <span id="collectionCount">0</span></button><button id="soundBtn" class="utility" aria-pressed="true">Sound on</button><button id="installBtn" class="utility" hidden>Install</button></div>
+  </header>
+  <div class="menu-content">
+    <section class="intro">
+      <div class="chapter" id="chapter"></div>
+      <h1>TCG <span class="title-snap">Snap</span></h1>
+      <p class="game-goal">Build a Pokémon binder in one walk through a card show.</p>
+      <p class="game-how">You move past the vendor tables automatically. Tap or click cards that fit your challenge before you walk by. At the end, you get a grade for your binder.</p>
+    </section>
+    <section class="choices-pane" aria-labelledby="challengeTitle">
+      <div class="choices-heading"><h2 id="challengeTitle">Choose a show</h2><span id="showTime"></span></div>
+      <nav class="show-nav" id="showNav" aria-label="Card shows"></nav>
+      <p id="showStock"></p>
+      <button class="primary start" id="startBtn">Get your binder challenge</button>
+      <p class="menu-tip" id="story"></p>
+    </section>
+  </div>
+</main>
+
+<section id="hud" hidden aria-label="Run controls">
+  <div class="hud-top">
+    <div class="objective"><span id="hudShow"></span><strong id="hudChallenge"></strong><span id="hudBrief"></span><span id="hudChase" hidden></span></div>
+    <div class="run-meter"><div><span>ROUTE</span><strong id="routeCount"></strong></div><progress id="progress" max="1" value="0">0%</progress></div>
+    <div class="run-tools">
+      <button id="pauseBtn" class="utility">Pause</button>
+      <button id="slowBtn" class="utility" type="button" title="Walk at half speed for five seconds" aria-keyshortcuts="S"><span id="slowLabel">Slow Down</span> <kbd>S</kbd></button>
+    </div>
+  </div>
+  <div id="sideCue" hidden></div>
+  <div id="pickupToast" hidden></div>
+  <div class="hud-bottom">
+    <div class="turn-controls" aria-label="Booth camera controls"><button id="turnL" aria-label="Look at the left booth" aria-pressed="false">‹</button><button id="turnR" aria-label="Look at the right booth" aria-pressed="false">›</button></div>
+    <div class="slot-meter"><span id="slotCount"></span><div id="slotDots"></div></div>
+    <button id="binderBtn" aria-expanded="false" aria-controls="binder" class="binder-btn"><span class="book-symbol"></span>Binder <kbd>B</kbd></button>
+  </div>
+</section>
+
+<div id="binder" aria-hidden="true" inert>
+  <div class="book">
+    <div id="swapPreview" class="swap-panel" hidden>
+      <div id="swapArt"></div>
+      <div class="swap-copy"><strong id="swapCardName"></strong><span>Choose a binder card to replace.</span></div>
+      <button id="cancelSwap" class="utility" type="button">Cancel</button>
+    </div>
+    <div class="book-cover">
+      <div class="book-leaf"><div class="leaf-header"><strong id="binderName"></strong><span>Show binder</span></div><div class="pockets" id="leftPockets"></div></div>
+      <div class="book-leaf right-leaf"><div class="leaf-header"><strong id="binderSlots"></strong><span id="binderShow"></span></div><div class="pockets" id="rightPockets"></div></div>
+    </div>
+  </div>
+</div>
+
+<section id="results" class="screen results" hidden aria-labelledby="resultsTitle">
+  <div class="result-panel">
+    <div class="result-head"><div><div id="resultShow" class="chapter"></div><h2 id="resultsTitle"></h2><p id="resultSummary"></p></div><div class="grade" id="grade" aria-label="Binder grade"></div></div>
+    <div class="score-line"><strong id="score"></strong><span id="resultGradeTarget"></span><span id="best"></span><span id="unlock"></span></div>
+    <p id="resultChase" hidden></p>
+    <div id="reviews" class="reviews"></div>
+    <div class="result-actions"><button id="saveCollectionBtn" class="primary" hidden>Save to collection</button><button id="retryBtn" class="utility">Retry challenge</button><button id="resultMenuBtn" class="utility">Show menu</button><button id="nextBtn" class="utility" hidden>Next show</button></div>
+    <p id="collectionSaveError" role="alert" hidden>Couldn’t save this page. Check that your browser allows local storage and try again.</p>
+  </div>
+</section>
+<dialog id="briefDialog" aria-labelledby="briefTitle">
+  <div class="dialog-content brief-content">
+    <div class="brief-heading">
+      <span id="briefIcon" aria-hidden="true"></span>
+      <div><p class="chapter" id="briefShow"></p><h2 id="briefTitle"></h2></div>
+    </div>
+    <p id="briefGoal"></p>
+    <p id="briefGrade" hidden></p>
+    <section id="briefChase" aria-labelledby="briefChaseTitle" hidden>
+      <div id="briefChaseArt"></div>
+      <div><h3 id="briefChaseTitle">Optional chase</h3><strong id="briefChaseCard"></strong>
+        <p>Keep it in your binder to earn its collection badge.</p></div>
+    </section>
+    <section id="briefTips" aria-labelledby="briefTipsTitle" hidden>
+      <h3 id="briefTipsTitle">Top picks to look for</h3>
+      <div id="briefCards"></div>
+    </section>
+    <div class="brief-load">
+      <p id="briefStatus" role="status"></p>
+      <progress id="briefProgress" max="1" aria-label="Card scans loaded"></progress>
+    </div>
+    <div class="dialog-actions"><button id="briefStart" class="primary" disabled>Start walk</button><button id="briefBack" class="utility">Back</button></div>
+  </div>
+</dialog>
+<dialog id="pauseDialog">
+  <form method="dialog" class="dialog-content">
+    <h2>Run paused</h2>
+    <p>Drag to look in any direction. Use the arrows to switch booths. Slow Down gives you five seconds at half speed. You get two uses at Local Trade Night and one at the other shows. Click or tap a card to collect it. If your binder is full, choose a card in the binder to replace. You can also tap a binder card to discard it between swaps.</p>
+    <div class="dialog-actions"><button class="primary" value="resume">Resume</button><button class="utility" value="quit">End run</button></div>
+  </form>
+</dialog>
+<dialog id="collectionDialog" aria-labelledby="collectionTitle">
+  <div class="dialog-content collection-content">
+    <div class="collection-heading"><div><h2 id="collectionTitle">My Collection</h2><p id="collectionSummary"></p></div><button id="closeCollection" class="utility">Close</button></div>
+    <p id="collectionEmpty">After a run, choose Save to collection to add its binder page here.</p>
+    <section id="collectionBook" aria-labelledby="collectionPageTitle" hidden>
+      <header class="collection-page-head" aria-live="polite">
+        <h3 id="collectionPageTitle"></h3><p id="collectionPageMeta"></p>
+      </header>
+      <div id="collectionSpread" class="collection-spread"><div id="collectionLeft" class="collection-leaf"></div><div id="collectionRight" class="collection-leaf"></div></div>
+      <nav class="collection-pager" aria-label="Collection pages">
+        <button id="collectionPrev" class="utility" type="button">‹ Previous</button>
+        <span id="collectionPageNumber"></span>
+        <button id="collectionNext" class="utility" type="button">Next ›</button>
+      </nav>
+    </section>
+    <details class="art-picker"><summary>Add your own card photos</summary><label for="artTarget">Choose a printing</label><select id="artTarget"></select><label for="artPicker">Choose a photo of the card front</label><input id="artPicker" type="file" accept="image/*"><span id="artStatus" aria-live="polite"></span></details>
+  </div>
+</dialog>
+<div id="status" class="sr-only" role="status"></div>
+<div id="error" hidden>3D graphics are unavailable. Enable hardware acceleration or try a browser with WebGL support.</div>
+
+</body>
+</html>
